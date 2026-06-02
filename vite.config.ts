@@ -6,7 +6,10 @@ import path from 'path'
 export default defineConfig({
   server: {
     host: "localhost",
-    port: 8080
+    port: 8080,
+    proxy: {
+      '/api': "http://localhost:3000",
+    }
   },
   resolve: {
     alias: {

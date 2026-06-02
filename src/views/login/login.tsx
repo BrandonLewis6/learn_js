@@ -1,13 +1,18 @@
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
-// import { Button, Form, Input } from 'antd';
-import { Form, Input } from 'antd';
+import { Button, Form, Input } from 'antd';
 import styles from '@/views/login/index.module.less';
-// import useToken from 'antd/es/theme/useToken';
-
-// const { token } = useToken();
+import useToken from 'antd/es/theme/useToken';
+import { useEffect } from 'react';
+import request from '@/utils/request';
 
 
 function Login() {
+    const [, token] = useToken();
+    useEffect(() => {
+        request.get('/api/test').then(res => {
+            console.log(res);
+        })
+    }, []);
     const onFinish = (values: any) => {
         console.log('Received values of form: ', values);
     };
@@ -34,9 +39,9 @@ function Login() {
                 </Form.Item>
 
                 <Form.Item>
-                    {/* <Button block type="primary" htmlType="submit" style={{ backgroundColor: token.colorPrimary }}>
+                    <Button block type="primary" htmlType="submit" style={{ backgroundColor: token.a }}>
                         Log in
-                    </Button> */}
+                    </Button>
                 </Form.Item>
             </Form>
         </div>
