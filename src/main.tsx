@@ -8,12 +8,7 @@ createRoot(document.getElementById('root')!).render(
     theme={{
       token: {
         // Seed Token, affects wide range
-        colorPrimary: '#b97800',
-        borderRadius: 2,
-        a: '#ff0000',
-
-        // Derived token, affects narrow range
-        colorBgContainer: '#f6ffed',
+        colorPrimary: '#ed6c00',
       },
     }}
   >

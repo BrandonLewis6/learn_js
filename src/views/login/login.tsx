@@ -1,20 +1,30 @@
+import { useState } from 'react';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
-import { Button, Form, Input } from 'antd';
+import { Button, Form, Input, message } from 'antd';
 import styles from '@/views/login/index.module.less';
 import useToken from 'antd/es/theme/useToken';
-import { useEffect } from 'react';
-import request from '@/utils/request';
+import api from '@/api';
+import type { Login as LoginTypes } from '@/types/api';
+import store from '@/store';
+
 
 
 function Login() {
     const [, token] = useToken();
-    useEffect(() => {
-        request.get('/api/test').then(res => {
-            console.log(res);
-        })
-    }, []);
-    const onFinish = (values: any) => {
-        console.log('Received values of form: ', values);
+    const [loading, setLoading] = useState(false);
+    const onFinish = async (values: LoginTypes.LoginRequest) => {
+        setLoading(true);
+        api.login(values).then((data) => {
+            localStorage.setItem('token', data.token);
+            store.token = data.token;
+            message.success('登录成功');
+            const callback = new URLSearchParams(location.search).get('callback')
+            location.href = callback || '/';
+            console.log(data)
+        }).catch((err) => {
+            message.error(err?.msg || String(err));
+        }).finally(() => setLoading(false));
+
     };
     return <div className={styles.login}>
         <div className={styles.loginWrapper}>
@@ -26,20 +36,20 @@ function Login() {
                 onFinish={onFinish}
             >
                 <Form.Item
-                    name="username"
+                    name="userName"
                     rules={[{ required: true, message: 'Please input your Username!' }]}
                 >
                     <Input prefix={<UserOutlined />} placeholder="Username" />
                 </Form.Item>
                 <Form.Item
-                    name="password"
+                    name="userPwd"
                     rules={[{ required: true, message: 'Please input your Password!' }]}
                 >
                     <Input prefix={<LockOutlined />} type="password" placeholder="Password" />
                 </Form.Item>
 
                 <Form.Item>
-                    <Button block type="primary" htmlType="submit" style={{ backgroundColor: token.a }}>
+                    <Button block type="primary" htmlType="submit" loading={loading} style={{ backgroundColor: token.colorPrimary }}>
                         Log in
                     </Button>
                 </Form.Item>

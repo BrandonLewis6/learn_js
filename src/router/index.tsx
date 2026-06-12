@@ -1,15 +1,26 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import Error404 from "@/views/404";
 import Login from "@/views/login/login";
+import Welcome from "@/views/welcome/welcom";
+import Layout from "@/layout";
 
 const router = [
     {
         path: "/",
-        element: <div>welcome</div>
+        element: <Navigate to="/welcome" />
     },
     {
         path: "/login",
-        element: <Login/>
+        element: <Login />
+    },
+    {
+        element: <Layout />,
+        children: [
+            {
+                path: "/welcome",
+                element: <Welcome />,
+            },
+        ]
     },
     {
         path: "*",
@@ -17,7 +28,7 @@ const router = [
     },
     {
         path: "/404",
-        element: <Error404/>
+        element: <Error404 />
     },
     {
         path: "/403",
